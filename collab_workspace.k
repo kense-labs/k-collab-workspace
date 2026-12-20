@@ -1,7 +1,7 @@
 namespace collab_workspace;
 
 import std;
-import .internal.core;
+import .internal.collab_workspace_core;
 
 struct Workspace {
     space_id:     i64     = 1,
@@ -29,7 +29,7 @@ fn open_space(sp: Workspace&, user_id: i64, client_ver: i64) -> OpenResult {
     if sp.archived {
         return OpenResult { ok: false, rc: 1, head_ver: sp.version };
     }
-    if !core::is_member(sp.members[..], sp.member_count, user_id) {
+    if !collab_workspace_core::is_member(sp.members[..], sp.member_count, user_id) {
         return OpenResult { ok: false, rc: 2, head_ver: 0 };
     }
     if client_ver < sp.min_ver {

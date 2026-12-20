@@ -1,4 +1,4 @@
-namespace core;
+namespace collab_workspace_core;
 
 import std;
 
