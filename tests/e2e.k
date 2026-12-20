@@ -10,5 +10,14 @@ fn main() {
     let old = collab_workspace::open_space(ws, 10, 2);
     assert(!old.ok && old.rc == 3);
     assert(collab_workspace::workspace_diagnostic(old.rc) == "client_version_too_old");
+
+    let b2 = collab_workspace::open_space(ws, 99, 4);
+    assert(!b2.ok && b2.rc == 2);
+    ws.archived = true;
+    let b1 = collab_workspace::open_space(ws, 10, 4);
+    assert(!b1.ok && b1.rc == 1);
+    assert(collab_workspace::workspace_diagnostic(0) == "ok");
+    assert(collab_workspace::workspace_diagnostic(1) == "workspace_is_archived");
+    assert(collab_workspace::workspace_diagnostic(2) == "user_not_workspace_member");
     print("E2E OK");
 }

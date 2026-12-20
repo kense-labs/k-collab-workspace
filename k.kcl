@@ -1,6 +1,6 @@
 package {
     name = "collab_workspace"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1901 K 工作空间模型 (行业与生态 / 协作平台)"
