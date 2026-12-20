@@ -1,6 +1,6 @@
 # k-collab-workspace
 
-K1901 · 工作空间模型 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1901 · 工作空间模型 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 协作工作空间打开与版本门禁，校验空间启用态、成员归属与客户端兼容版本下限，拒绝归档空间或过期客户端。
 
@@ -11,7 +11,7 @@ K1901 · 工作空间模型 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import collab_workspace;`：
 
 ```sh
-k add kense-labs/k-collab-workspace --version "^0.1.0"
+k add kense-labs/k-collab-workspace --version "^0.1.1"
 k lock
 k audit
 ```
