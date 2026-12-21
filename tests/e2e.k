@@ -19,5 +19,7 @@ fn main() {
     assert(collab_workspace::workspace_diagnostic(0) == "ok");
     assert(collab_workspace::workspace_diagnostic(1) == "workspace_is_archived");
     assert(collab_workspace::workspace_diagnostic(2) == "user_not_workspace_member");
+    var ws5 = collab_workspace::Workspace { space_id: 2, archived: false, version: 5, min_ver: 1, member_count: 5, members: [1, 2, 3, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
+    assert(collab_workspace::open_space(ws5, 5, 1).ok && collab_workspace::open_space(ws5, 3, 1).ok && !collab_workspace::open_space(ws5, 9, 1).ok);
     print("E2E OK");
 }

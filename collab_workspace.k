@@ -18,14 +18,14 @@ struct OpenResult {
     head_ver: i64  = 0,
 }
 
-fn workspace_diagnostic(rc: i64) -> const u8[:] {
+inline fn workspace_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "workspace_is_archived"; }
     if rc == 2 { return "user_not_workspace_member"; }
     return "client_version_too_old";
 }
 
-fn open_space(sp: Workspace&, user_id: i64, client_ver: i64) -> OpenResult {
+inline fn open_space(sp: Workspace&, user_id: i64, client_ver: i64) -> OpenResult {
     if sp.archived {
         return OpenResult { ok: false, rc: 1, head_ver: sp.version };
     }
